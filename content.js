@@ -19,20 +19,20 @@ window.CONTENT = {
   aboutLinkUrl: "https://www.capitalone.com/about/newsroom/",
 
   work: [ // one block per tab, newest first
-    { tab: "Capital One", title: "Card Central Integration", type: "Full-time", date: "August 2026 to Present",
+    { tab: "Capital One", title: "Card Central Integration", type: "Full-time", date: "Aug. 2026 to Present",
       text: "With the acquisition of Discover Financial, I’m facilitating the migration of millions of Legacy Discover customer accounts over to Capital One, helping keep this multi-wave effort on track.",
       linkText: "acquisition of Discover Financial",
       linkUrl: "https://www.capitalone.com/about/newsroom/capital-one-completes-acquisition-of-discover/" },
     { tab: "Capital One", title: "AI Program Management Office", type: "Full-time", date: "July 2025 to July 2026",
       text: "I managed the AI Use Case lifecycle that reviews and tracks AI projects from build to production within the enterprise." },
-    { tab: "Bank of America", title: "Data Management Analyst", type: "Internship", date: "June 2024 to August 2024" },
+    { tab: "Bank of America", title: "Data Management Analyst", type: "Internship", date: "June 2024 to Aug. 2024" },
     { tab: "Ameren", title: "Business Analyst", type: "Internship", date: "May 2023 to May 2024" },
   ],
 
   school: "University of Illinois Urbana-Champaign",
   degree: "Bachelor of Science in Information Sciences",
   concentration: "Major Concentration in Data Analytics",
-  schoolDates: "August 2021 - May 2025",
+  schoolDates: "Aug. 2021 - May 2025",
 
   skills: ["Risk Management", "Jira", "Automation", "SQL", "Snowflake", "Tableau"],
   certificates: [], // example: ["Certificate name, issuer, 2027"]
