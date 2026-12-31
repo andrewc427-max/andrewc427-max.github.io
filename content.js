@@ -13,7 +13,7 @@ window.CONTENT = {
   ],
   chat: "If you’re curious about my work, professional involvements, or past extracurriculars, I am always happy to chat.",
 
-  about: "Raised in the Midwest and now based in the DMV, I currently spend my time outside work on golf, travel, and music. While my 9-5 at Capital One keeps me busy with the integration of Legacy Discover Financial, I’ve set a few new hobbies and side projects in 2027 for myself. \nStay tuned!",
+  about: "Raised in the Midwest and now based in the DMV, I currently spend my time outside work on golf, travel, and music. While my 9-5 at Capital One keeps me busy with the integration of Legacy Discover Financial, I’ve set a few new hobbies and side projects in 2027.\nStay tuned!",
   
   aboutLinkText: "Capital One", // this phrase in the paragraph becomes a link
   aboutLinkUrl: "https://www.capitalone.com/about/newsroom/",
