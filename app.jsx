@@ -82,13 +82,13 @@ function App(){
   {/* About Me */}
   <Section id="about" title="About Me"><div className="about"><div className="card"><p style={{margin:0}}>{linked(C.about,C.aboutLinkText,C.aboutLinkUrl)}</p></div>
    <img className="about-photo" src={PICS.hover.src} alt={PICS.hover.alt} style={{objectPosition:PICS.hover.position}}/></div></Section>
-  {/* Work experience */}
+  {/* Experience */}
   <div className="tl"><div className="fill" aria-hidden="true"></div>
-   <Section id="work" title="Work experience"><Tabs label="Work experience" items={C.work} showDate/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
+   <Section id="work" title="Experience"><Tabs label="Experience" items={C.work} showDate/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
   </div>
   {/* Education */}
   <Section id="education" title="Education"><div className="school"><div className="campus"><img src={CAMPUS.src} alt={CAMPUS.alt} style={{objectPosition:CAMPUS.position}}/></div><div className="card"><h3>{C.school}</h3><div>{C.degree}</div><div>{C.concentration}</div><small>{C.schoolDates}</small></div></div><Photos label="education" imgs={PICS.education.length?PICS.education:undefined}/></Section>
-  {/* Skills and certificates */}
+  {/* Skills and Certificates */}
   <Section id="certs" title="Skills & Certificates"><div className="card"><h3>Skills</h3><ul className="skills">{C.skills.map((x,n)=><li key={n}>{x}</li>)}</ul>
    <h3>Certificates</h3>{C.certificates.length?C.certificates.map((x,n)=><div key={n}>{x}</div>):<small>Coming soon</small>}</div></Section>
   {/* Bottom links */}
