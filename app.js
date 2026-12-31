@@ -265,7 +265,11 @@ function App() {
     stroke: "var(--accent)",
     strokeWidth: "3",
     strokeLinecap: "round"
-  })))), /*#__PURE__*/React.createElement("p", null, C.intro, " ", /*#__PURE__*/React.createElement(Flashcard, null), "."), /*#__PURE__*/React.createElement("p", null, C.chat), /*#__PURE__*/React.createElement("a", {
+  })))), /*#__PURE__*/React.createElement("p", null, C.intro, " ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/React.createElement(Flashcard, null), ".")), /*#__PURE__*/React.createElement("p", null, C.chat), /*#__PURE__*/React.createElement("a", {
     className: "btn msg",
     href: C.linkedin,
     target: "_blank",

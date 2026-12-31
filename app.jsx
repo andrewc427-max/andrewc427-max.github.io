@@ -75,7 +75,7 @@ function App(){
    <div className="hero"><ColorPhoto p={PICS.profile}/><div className="bubble">
     <h1>{C.greeting}</h1>
     <svg className="wave" width="160" height="14" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7q13-9 26 0t26 0 26 0 26 0 26 0 26 0" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round"/></svg></div></div>
-   <p>{C.intro} <Flashcard/>.</p>
+   <p>{C.intro} <span style={{whiteSpace:'nowrap'}}><Flashcard/>.</span></p>
    <p>{C.chat}</p>
    <a className="btn msg" href={C.linkedin} target="_blank" rel="noopener" aria-label="Message me on LinkedIn">Message me on <span className="li-logo" aria-hidden="true" dangerouslySetInnerHTML={{__html:'<i class="fa-brands fa-linkedin"></i>'}}/></a>
   </header>
