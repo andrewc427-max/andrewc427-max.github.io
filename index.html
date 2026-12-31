@@ -9,7 +9,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andrew Chen</title>
-<meta name="claude:search" content="A minimalist one-page personal website for Andrew Chen on a navy background. Visitors read an introduction, switch tabs for work experience, including internships, and scroll through a 2027 focus note, education, certificates and LinkedIn and Medium links. Sections fade in on scroll.">
+<!-- EDIT: what shows when the link is shared -->
+<meta name="description" content="Project manager in the DMV. Work experience, education and ways to get in touch.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andrew Chen">
+<meta property="og:description" content="Project manager in the DMV. Work experience, education and ways to get in touch.">
+<meta property="og:url" content="https://andrewc427-max.github.io/">
+<meta property="og:image" content="https://andrewc427-max.github.io/photos/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="A minimalist one-page personal website for Andrew Chen on a navy background. Visitors read an introduction, switch tabs for work experience, including internships, and read a short About me, education, certificates and LinkedIn and Medium links. Sections fade in on scroll.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322385f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23f2c879'%3EAC%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -18,7 +28,6 @@
 <div id="root"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.4/babel.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
 <script src="photos.js"></script>
@@ -31,87 +40,6 @@ window.PICS = window.PICS || {
   work: [], education: []
 };
 </script>
-<script type="text/babel">
-const {useState,useEffect}=React;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const C=window.CONTENT;
-// Top menu [section id, label]
-const NAV=[['home','Home'],['about','About'],['work','Work'],['education','Education'],['certs','Skills']];
-function Photos({label,imgs}){
- const track=React.useRef(null);
- const move=d=>{const t=track.current,end=t.scrollWidth-t.clientWidth,x=t.scrollLeft;
-  t.scrollTo({left:d>0&&x>=end-4?0:d<0&&x<=4?end:x+d*(t.firstChild.offsetWidth+10)})};
- return <div className="strip">
-  {(!imgs||imgs.length>3)&&<button type="button" aria-label={'Previous '+label+' photo'} onClick={()=>move(-1)}>‹</button>}
-  <div className="track" ref={track}>{imgs?imgs.map((p,n)=><img className="shot" key={n} src={p.src} alt={p.alt} style={{objectPosition:p.position}}/>):[1,2,3,4,5].map(n=><div className="shot" key={n}>Photo {n}</div>)}</div>
-  {(!imgs||imgs.length>3)&&<button type="button" aria-label={'Next '+label+' photo'} onClick={()=>move(1)}>›</button>}
- </div>;
-}
-const MEDIUM="<svg width=\"1em\" height=\"1em\" fill=\"currentColor\" aria-hidden=\"true\" role=\"img\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><title>Medium</title><path d=\"M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z\"/></svg>";
-const Social=({href,name,icon})=><a className="btn social" href={href} target="_blank" rel="noopener" aria-label={name} title={name} dangerouslySetInnerHTML={{__html:icon==='medium'?MEDIUM:`<i class="fa-brands fa-${icon}" aria-hidden="true"></i>`}}/>;
-
-const Face=({p})=><img src={p.src} alt={p.alt} style={{objectPosition:p.position,transform:`scale(${p.zoom||1})`,transformOrigin:p.position}}/>;
-function Flashcard(){
- const [i,setI]=useState(0);const [turn,setTurn]=useState(false);
- useEffect(()=>{if(still)return;const t=setTimeout(()=>setTurn(true),2800);return ()=>clearTimeout(t)},[i]);
- useEffect(()=>{if(!turn)return;const t=setTimeout(()=>{setI(n=>(n+1)%C.interests.length);setTurn(false)},250);return ()=>clearTimeout(t)},[turn]);
- const next=()=>still?setI((i+1)%C.interests.length):setTurn(true);
- return <button type="button" title="Next card" className={turn?'flash turn':'flash'} onClick={next}>{C.interests[i][1]} {C.interests[i][0]}</button>;
-}
-function Tabs({label,items,showDate}){
- const [on,setOn]=useState(0);
- return <div className="tabs">
-  <div role="tablist" aria-label={label}>{items.map((x,n)=><button key={n} role="tab" aria-selected={n===on} onClick={()=>setOn(n)}>{x.tab}{showDate&&<small style={{color:'inherit'}}>{x.date}</small>}</button>)}</div>
-  <div>{items.map((x,n)=><div key={n} role="tabpanel" hidden={n!==on}><h3>{x.title}</h3><small>{x.type}</small><small>{x.date}</small>{x.text&&<p>{x.text}</p>}</div>)}</div>
- </div>;
-}
-const Section=({id,title,children})=><section id={id} className="fade"><h2>{title}</h2>{children}</section>;
-
-function App(){
- const [swap,setSwap]=useState(false);
- useEffect(()=>{
-  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});
-  document.querySelectorAll('.fade').forEach(e=>o.observe(e));
-  const links=[...document.querySelectorAll('nav a:not(.name)')],tl=document.querySelector('.tl'),fill=document.querySelector('.fill');
-  const onScroll=()=>{const r=tl.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(r.height,innerHeight*.6-r.top))+'px';
-   let cur=links[0];links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)cur=a});
-   if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=links[links.length-1];
-   links.forEach(a=>a.classList.toggle('on',a===cur))};
-  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-  return ()=>{o.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)};
- },[]);
- return <>
- <nav aria-label="Sections"><a className="name" href="#home">{C.name}</a>{NAV.map(([id,t])=><a key={id} href={'#'+id}>{t}</a>)}</nav>
- <main>
-  {/* Greeting */}
-  <header id="home" className="fade">
-   <div className="hero"><button type="button" className={swap?'photo swap':'photo'} aria-label="Swap photo" aria-pressed={swap} onClick={()=>setSwap(!swap)}><span><Face p={PICS.profile}/></span><span className="alt"><Face p={PICS.hover}/></span></button><div>
-    <h1>{C.greeting}</h1>
-    <svg className="wave" width="160" height="14" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7q13-9 26 0t26 0 26 0 26 0 26 0 26 0" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round"/></svg></div></div>
-   <p>{C.intro} <Flashcard/>.</p>
-   <p>{C.chat}</p>
-   <a className="btn msg" href={C.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>
-  </header>
-  {/* About Me */}
-  <Section id="about" title="About Me"><div className="card"><p style={{marginTop:0}}>{C.about}</p><h3>{C.goalsTitle}</h3>
-   <ul className="goals">{C.goals.map((g,n)=><li key={n}><span className="check" role="img" aria-label={g.done?'Done':'Not done yet'}>{g.done?'✓':''}</span>{g.text}</li>)}</ul></div></Section>
-  {/* Work experience */}
-  <div className="tl"><div className="fill" aria-hidden="true"></div>
-   <Section id="work" title="Work experience"><Tabs label="Work experience" items={C.work} showDate/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
-  </div>
-  {/* Education */}
-  <Section id="education" title="Education"><div className="card"><h3>{C.school}</h3><div>{C.degree}</div><div>{C.concentration}</div><small>{C.schoolDates}</small></div><Photos label="education" imgs={PICS.education.length?PICS.education:undefined}/></Section>
-  {/* Skills and certificates */}
-  <Section id="certs" title="Skills & Certificates"><div className="card"><h3>Skills</h3><ul className="skills">{C.skills.map((x,n)=><li key={n}>{x}</li>)}</ul>
-   <h3>Certificates</h3>{C.certificates.length?C.certificates.map((x,n)=><div key={n}>{x}</div>):<small>Coming soon</small>}</div></Section>
-  {/* Bottom links */}
-  <Social href={C.linkedin} name="LinkedIn" icon="linkedin-in"/><Social href={C.medium} name="Medium" icon="medium"/>
-  <p style={{color:'var(--mut)',fontSize:'.85rem',marginTop:'2rem'}}>Last updated {C.lastUpdated}</p>
- </main></>;
-}
-const root=document.getElementById('root');
-if(C){document.documentElement.classList.add('js');ReactDOM.flushSync(()=>ReactDOM.createRoot(root).render(<App/>));}
-else root.textContent='content.js did not load. Check it for a missing quote or comma.';
-</script>
+<script src="app.js"></script>
 </body>
 </html>

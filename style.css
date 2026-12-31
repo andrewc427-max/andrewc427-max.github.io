@@ -20,7 +20,7 @@
   --photo-extra-width:5rem;  /* how far photo rows stick out on computers */
   --section-gap:4.5rem;
 }
-@media (max-width:34rem){ :root{ --profile-photo:8.5rem; } }
+@media (max-width:34rem){ :root{ --profile-photo:7rem; } }
 
 /* ===== Page basics ===== */
 *{box-sizing:border-box}
@@ -48,12 +48,25 @@ nav a.on{background:var(--card);color:var(--fg)}
 /* ===== Greeting and profile photo ===== */
 .hero{display:flex;align-items:center;gap:1.75rem;margin-bottom:1.5rem}
 button{font:500 .95rem/1.4 Inter,system-ui,sans-serif;color:var(--mut);background:none;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;text-align:left;cursor:pointer}
-button.photo{flex:none;display:grid;place-items:center;width:var(--profile-photo);height:var(--profile-photo);border:0;border-radius:50%;padding:0;overflow:hidden;background:var(--card)}
-.photo span{grid-area:1/1;transition:opacity .4s}
-.photo img{display:block;width:var(--profile-photo);height:var(--profile-photo);object-fit:cover}
-.photo .alt{opacity:0}
-.photo:hover span,.photo.swap span{opacity:0}
-.photo:hover .alt,.photo.swap .alt{opacity:1}
+button.photo{flex:none;position:relative;display:block;width:var(--profile-photo);height:var(--profile-photo);border:0;border-radius:50%;padding:0;overflow:hidden;background:var(--card)}
+.photo span{position:absolute;inset:0}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo .bw{filter:grayscale(1)}
+.photo .color{clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .3s}
+.photo:hover .color{clip-path:circle(3.5rem at var(--x,50%) var(--y,50%))} /* EDIT: size of the color circle */
+.photo.full .color{clip-path:circle(150% at var(--x,50%) var(--y,50%))}
+
+/* EDIT: speech bubble around the greeting */
+.bubble{position:relative;border:2px solid var(--line);border-radius:1.25rem;padding:1.1rem 1.4rem}
+.bubble::before{content:"";position:absolute;left:-9px;top:50%;width:14px;height:14px;margin-top:-8px;background:var(--bg-top);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bubble h1{white-space:nowrap}
+
+/* About me: text beside the second photo */
+.about{display:flex;gap:1rem;align-items:center}
+.about .card{flex:1}
+.about-photo{width:12rem;aspect-ratio:3/4;object-fit:cover;border-radius:.8rem;transition:transform .2s}
+.about-photo:hover{transform:scale(1.03)}
+.li-logo{display:inline-block;vertical-align:-.15em;margin-left:.15rem;font-size:1.35em;color:#0a66c2}
 .wave{display:block;max-width:100%}
 .wave path{stroke-dasharray:200;animation:draw 1.6s ease both}
 @keyframes draw{from{stroke-dashoffset:200}}
@@ -65,10 +78,7 @@ button.flash.turn,button.flash.turn:hover{transform:rotateX(90deg)}
 .btn.msg{margin-top:.5rem}
 .social{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;padding:0;font-size:1.5rem;margin-right:.6rem}
 
-/* ===== Goals and skills ===== */
-.goals{list-style:none;margin:0;padding:0}
-.goals li{display:flex;gap:.7rem;align-items:center;padding:.15rem 0}
-.check{width:1.2rem;height:1.2rem;border:2px solid var(--accent);border-radius:.35rem;display:grid;place-items:center;font-size:.8rem;color:var(--accent)}
+/* ===== Skills ===== */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1.5rem;margin:0 0 1.2rem;padding-left:1.2rem}
 
 /* ===== Work experience tabs and timeline ===== */
@@ -103,7 +113,11 @@ nav a:hover{transform:scale(1.08)}
 @media (min-width:56rem){.strip{margin-left:calc(-1*var(--photo-extra-width));margin-right:calc(-1*var(--photo-extra-width))}}
 @media (max-width:34rem){
   .hero{gap:1rem}
-  .hero h1{font-size:1.8rem}
+  .hero h1{font-size:1.45rem}
+  .bubble{padding:.8rem .9rem}
+  .about{flex-direction:column}
+  .about .card{width:100%}
+  .about-photo{width:100%;max-width:18rem}
   .tabs,.skills{grid-template-columns:1fr}
   .shot{flex-basis:calc((100% - .6rem)/2)}
 }
@@ -111,4 +125,56 @@ nav a:hover{transform:scale(1.08)}
   html,.track{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
   .js .fade{opacity:1;transform:none}
+}
+
+/* ===== Links inside sentences ===== */
+.brand{color:var(--accent);font-weight:700}
+
+/* ===== Photo pop-up ===== */
+.shot{cursor:zoom-in;touch-action:manipulation}
+.popup{border:0;padding:0;border-radius:.8rem;background:var(--card);color:var(--fg);max-width:92vw;max-height:90vh}
+.popup::backdrop{background:rgba(5,12,28,.65)}
+.popup figure{margin:0;padding:.75rem;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.popup img{display:block;max-width:min(36rem,85vw);max-height:65vh;border-radius:.5rem} /* EDIT: pop-up size */
+.popup figcaption{align-self:center;font-size:.9rem;color:var(--mut)}
+.popup button{padding:.2rem .6rem}
+/* keep the timeline line behind the photos */
+.strip{position:relative;z-index:1}
+
+/* ===== Education: photo beside the school box ===== */
+.school{display:flex;gap:1rem}
+.school>*{flex:1 1 0;min-width:0}
+.campus{position:relative;min-height:12rem}
+.campus img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain} /* logo, never cropped */
+@media (max-width:34rem){.school{flex-direction:column}.school>*{flex:none}.campus{min-height:0;height:11rem}}
+
+/* ===== MOBILE: phone layout (edit phone-only changes here) ===== */
+@media (max-width:34rem){
+  nav{flex-wrap:wrap;gap:.1rem;padding:.4rem .6rem;overflow:visible}
+  nav a{padding:.55rem .5rem;font-size:.85rem}
+  nav a[href="#home"]:not(.name){display:none} /* the name already goes home */
+  main{padding:2.5rem 1rem 3rem}
+  section{margin-top:3rem}
+  header,section{scroll-margin-top:6.5rem}
+  .tl{padding-left:.75rem}
+  [role=tablist]{grid-template-columns:1fr 1fr}
+  .skills{grid-template-columns:1fr 1fr}
+  .strip>button{display:none}               /* swipe instead of arrows */
+  .track{justify-content:flex-start}
+  .shot{flex-basis:78%}                     /* the next photo peeks in */
+  .campus{height:9rem}
+}
+/* touch screens: no sticky hover effects */
+@media (hover:none){
+  .btn:hover,button:hover,nav a:hover,.card:hover,[role=tabpanel]:hover,.shot:hover,.about-photo:hover{transform:none}
+  button.flash.turn:hover{transform:rotateX(90deg)}
+  .photo:not(.full):hover .color{clip-path:circle(0 at 50% 50%)}
+}
+/* very small phones */
+@media (max-width:22rem){
+  :root{--profile-photo:5.5rem}
+  .hero{gap:.75rem}
+  .hero h1{font-size:1.25rem}
+  .bubble{padding:.7rem}
+  nav a{padding:.5rem .35rem;font-size:.8rem}
 }

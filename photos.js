@@ -3,6 +3,8 @@
 // zoom = 1 is normal, 1.3 is closer (profile circle only)
 window.PICS = {
   profile: { src: "photos/graduation.jpg", position: "50% 30%", zoom: 1.3, alt: "Andrew at graduation" },
+  // "hover" is the photo next to About me; "campus" is next to Education
+  campus:  { src: "photos/illinois-logo.png", position: "50% 50%", alt: "University of Illinois logo" },
   hover:   { src: "photos/taipei.jpg",     position: "20% 80%", zoom: 1.3, alt: "Andrew looking at Taipei 101" },
   work: [
     { src: "photos/capital-one-sign.jpg", position: "50% 78%", alt: "Andrew by the Capital One sign" },
