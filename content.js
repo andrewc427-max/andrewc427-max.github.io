@@ -7,8 +7,9 @@ window.CONTENT = {
   interests: [ // [emoji, word]
     ["💳", "consumer finance"],
     ["🌱", "sustainability"],
-    ["🌾", "agriculture"],
     ["📱", "fintech"],
+    ["🌾", "agriculture"],
+    ["🏭", "manufacturing"],
   ],
   chat: "If you’re curious about my work, professional involvements, or past extracurriculars, I am always happy to chat.",
 
