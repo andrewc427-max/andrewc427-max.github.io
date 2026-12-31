@@ -2,16 +2,17 @@
 // Keep the quotes and commas. A missing one stops the page from loading.
 window.CONTENT = {
   name: "Andrew Chen",
-  greeting: "Hi, I’m Andrew.",
+  greeting: "Hi, I’m Andrew!",
   intro: "I am a project manager who is interested in a career in",
   interests: [ // [emoji, word]
     ["💳", "consumer finance"],
     ["🌱", "sustainability"],
     ["🌾", "agriculture"],
   ],
-  chat: "If you’re curious about my work, professional involvements or extracurriculars, I am always happy to chat.",
+  chat: "If you’re curious about my work, professional involvements, or past extracurriculars, I am always happy to chat.",
 
-  about: "Raised in the Midwest and now based in the DMV, I currently spend my time outside work on golf, travel and music. My 9-5 at Capital One centers on the integration of Discover Financial, and I’ve set a few new hobbies for 2027. Stay tuned!",
+  about: "Raised in the Midwest and now based in the DMV, I currently spend my time outside work on golf, travel, and music. While my 9-5 at Capital One keeps me busy with the integration of Discover Financial, I’ve set a few new hobbies and side projects for 2027. \nStay tuned!",
+  
   aboutLinkText: "Capital One", // this phrase in the paragraph becomes a link
   aboutLinkUrl: "https://www.capitalone.com/about/newsroom/",
 
