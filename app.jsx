@@ -79,8 +79,8 @@ function App(){
    <p>{C.chat}</p>
    <a className="btn msg" href={C.linkedin} target="_blank" rel="noopener" aria-label="Message me on LinkedIn">Message me on <span className="li-logo" aria-hidden="true" dangerouslySetInnerHTML={{__html:'<i class="fa-brands fa-linkedin"></i>'}}/></a>
   </header>
-  {/* About me */}
-  <Section id="about" title="About me"><div className="about"><div className="card"><p style={{margin:0}}>{linked(C.about,C.aboutLinkText,C.aboutLinkUrl)}</p></div>
+  {/* About Me */}
+  <Section id="about" title="About Me"><div className="about"><div className="card"><p style={{margin:0}}>{linked(C.about,C.aboutLinkText,C.aboutLinkUrl)}</p></div>
    <img className="about-photo" src={PICS.hover.src} alt={PICS.hover.alt} style={{objectPosition:PICS.hover.position}}/></div></Section>
   {/* Work experience */}
   <div className="tl"><div className="fill" aria-hidden="true"></div>
