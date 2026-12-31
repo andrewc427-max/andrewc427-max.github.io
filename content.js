@@ -2,8 +2,8 @@
 // Keep the quotes and commas. A missing one stops the page from loading.
 window.CONTENT = {
   name: "Andrew Chen",
-  greeting: "Hi, I’m Andrew.",
-  intro: "I’m a project manager who is interested in a career in",
+  greeting: "Hi, I’m Andrew!",
+  intro: "I am a project manager who is interested in a career in",
   interests: [ // [emoji, word]
     ["💳", "consumer finance"],
     ["🌱", "sustainability"],
@@ -11,8 +11,8 @@ window.CONTENT = {
   ],
   chat: "Curious about my work, the groups I led in school or what I’m into? I’m always happy to chat.",
 
-  about: "I’m from the Midwest, currently located in the DMV.",
-  goalsTitle: "What I’m focused on in 2027",
+  about: "Raised in central Illinois, I'm currently located in the DMV.",
+  goalsTitle: "What I’m focused on in 2027:",
   goals: [ // change false to true to check one off
     { text: "Reading one book a month", done: false },
     { text: "Running a marathon", done: false },
@@ -20,12 +20,12 @@ window.CONTENT = {
   ],
 
   work: [ // one block per tab, newest first
-    { tab: "Capital One", title: "Card Central Integration", type: "Full-time", date: "August 2026 to now",
-      text: "I’m helping bring Discover customer accounts over to Capital One, one wave at a time. Lots of plans, partner meetings and keeping an eye on what could go sideways." },
+    { tab: "Capital One", title: "Card Central Integration", type: "Full-time", date: "August 2026 to Present",
+      text: "I’m facilitating the migration of Legacy Discover customer accounts over to Capital One. With a timeline of a little over a year, the total migration will surpass over 13 million customer accounts." },
     { tab: "Capital One", title: "AI Program Management Office", type: "Full-time", date: "July 2025 to July 2026",
-      text: "I helped make AI use cases easier to review and track, and built little tools so people could spend less time on busywork." },
-    { tab: "Bank of America", title: "Data Management Analyst", type: "Internship", date: "Summer 2024" },
-    { tab: "Ameren", title: "Business Analyst", type: "Internship", date: "May 2023 to May 2024" },
+      text: "I helped manage the AI Use Case Lifecycle in Capital One." },
+    { tab: "Bank of America", title: "Data Management Analyst", type: "Internship", date: "June 2024 to August 2024" },
+    { tab: "Ameren Corporation", title: "Business Analyst", type: "Internship", date: "May 2023 to May 2024" },
   ],
 
   school: "University of Illinois Urbana-Champaign",
