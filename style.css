@@ -1,0 +1,114 @@
+/* ===== MAIN SETTINGS: change these first ===== */
+:root{
+  color-scheme:dark;
+  /* colors */
+  --bg:#22385f;        /* background */
+  --bg-top:#31497a;    /* lighter top of the background */
+  --bg-bottom:#1d3154; /* darker bottom */
+  --nav:#263d68;       /* top menu */
+  --card:#2c456f;      /* boxes */
+  --line:#44608d;      /* borders */
+  --fg:#f4f7fc;        /* main text */
+  --mut:#c6d2e8;       /* lighter text */
+  --accent:#f2c879;    /* gold */
+  /* sizes: bigger number = bigger */
+  --body-size:1.05rem;
+  --header-size:1.3rem;      /* "About me", "Education" */
+  --subheader-size:1.15rem;  /* "Skills", "Certificates" */
+  --profile-photo:11rem;
+  --page-width:42rem;
+  --photo-extra-width:5rem;  /* how far photo rows stick out on computers */
+  --section-gap:4.5rem;
+}
+@media (max-width:34rem){ :root{ --profile-photo:8.5rem; } }
+
+/* ===== Page basics ===== */
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--bg-top),var(--bg) 45rem,var(--bg-bottom)) var(--bg);color:var(--fg);font:400 var(--body-size)/1.65 Inter,system-ui,sans-serif}
+main{max-width:var(--page-width);margin:auto;padding:5rem 1.25rem 4rem}
+h1,h2,h3{font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.2rem,8vw,3rem);margin-bottom:.25rem}
+h2{font-size:var(--header-size);margin-bottom:1rem}
+h3{font-size:var(--subheader-size);color:var(--accent);margin-bottom:.35rem}
+section{margin-top:var(--section-gap)}
+header,section{scroll-margin-top:calc(4rem + env(safe-area-inset-top,0px))}
+small{display:block;color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border-radius:.8rem;padding:1.25rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* ===== Top menu ===== */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;gap:.25rem;align-items:center;overflow-x:auto;padding:.6rem;background:var(--nav)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--nav)}
+nav a{color:var(--mut);text-decoration:none;font-size:.9rem;white-space:nowrap;padding:.3rem .7rem;border-radius:.5rem}
+nav a.name{color:var(--fg);font-weight:600;margin-right:auto}
+nav a.on{background:var(--card);color:var(--fg)}
+
+/* ===== Greeting and profile photo ===== */
+.hero{display:flex;align-items:center;gap:1.75rem;margin-bottom:1.5rem}
+button{font:500 .95rem/1.4 Inter,system-ui,sans-serif;color:var(--mut);background:none;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;text-align:left;cursor:pointer}
+button.photo{flex:none;display:grid;place-items:center;width:var(--profile-photo);height:var(--profile-photo);border:0;border-radius:50%;padding:0;overflow:hidden;background:var(--card)}
+.photo span{grid-area:1/1;transition:opacity .4s}
+.photo img{display:block;width:var(--profile-photo);height:var(--profile-photo);object-fit:cover}
+.photo .alt{opacity:0}
+.photo:hover span,.photo.swap span{opacity:0}
+.photo:hover .alt,.photo.swap .alt{opacity:1}
+.wave{display:block;max-width:100%}
+.wave path{stroke-dasharray:200;animation:draw 1.6s ease both}
+@keyframes draw{from{stroke-dashoffset:200}}
+button.flash{vertical-align:middle;padding:.2rem .65rem;font-size:1.05rem;font-weight:600;color:var(--fg);background:var(--card)}
+button.flash.turn,button.flash.turn:hover{transform:rotateX(90deg)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;margin-top:4rem;padding:.7rem 1.4rem;border-radius:.6rem;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.btn.msg{margin-top:.5rem}
+.social{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;padding:0;font-size:1.5rem;margin-right:.6rem}
+
+/* ===== Goals and skills ===== */
+.goals{list-style:none;margin:0;padding:0}
+.goals li{display:flex;gap:.7rem;align-items:center;padding:.15rem 0}
+.check{width:1.2rem;height:1.2rem;border:2px solid var(--accent);border-radius:.35rem;display:grid;place-items:center;font-size:.8rem;color:var(--accent)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1.5rem;margin:0 0 1.2rem;padding-left:1.2rem}
+
+/* ===== Work experience tabs and timeline ===== */
+.tabs{display:grid;grid-template-columns:13rem 1fr;gap:1rem;align-items:start}
+[role=tablist]{display:grid;gap:.5rem}
+button[aria-selected=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+[role=tabpanel]{background:var(--card);border-radius:.8rem;padding:1.25rem;animation:tabin .5s ease}
+[role=tabpanel] p{margin:.6rem 0 0}
+@keyframes tabin{from{opacity:0;transform:translateY(16px)}}
+.tl{position:relative;padding-left:1.5rem}
+.tl::before,.fill{content:"";position:absolute;left:0;top:0;width:2px}
+.tl::before{bottom:0;background:var(--line)}
+.fill{height:0;background:var(--accent)}
+
+/* ===== Photo rows ===== */
+.strip{display:flex;align-items:center;gap:.4rem;margin-top:1rem}
+.strip button{flex:none;padding:.3rem .6rem;font-size:1.1rem}
+.track{flex:1;display:flex;justify-content:safe center;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:.5rem 0}
+.shot{flex:0 0 calc((100% - 1.2rem)/3);min-width:0;aspect-ratio:4/3;object-fit:cover;border-radius:.6rem;background:var(--card);display:grid;place-items:center;color:var(--mut);font-size:.85rem;scroll-snap-align:start;opacity:0;transition:opacity .9s,transform .2s}
+.in .shot{opacity:1}
+
+/* ===== Hover and scroll effects ===== */
+nav a,.btn,button,.card,[role=tabpanel]{transition:transform .2s}
+.btn:hover,button:hover{transform:scale(1.04)}
+nav a:hover{transform:scale(1.08)}
+.card:hover,[role=tabpanel]:hover{transform:scale(1.015)}
+.shot:hover{transform:scale(1.05)}
+.js .fade{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .fade.in{opacity:1;transform:none}
+
+/* ===== Phones and large screens ===== */
+@media (min-width:56rem){.strip{margin-left:calc(-1*var(--photo-extra-width));margin-right:calc(-1*var(--photo-extra-width))}}
+@media (max-width:34rem){
+  .hero{gap:1rem}
+  .hero h1{font-size:1.8rem}
+  .tabs,.skills{grid-template-columns:1fr}
+  .shot{flex-basis:calc((100% - .6rem)/2)}
+}
+@media (prefers-reduced-motion:reduce){
+  html,.track{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+  .js .fade{opacity:1;transform:none}
+}

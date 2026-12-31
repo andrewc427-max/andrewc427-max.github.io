@@ -1,92 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- EDITING GUIDE: search this file for "EDIT:" to jump to each part.
-     Photos are listed separately in photos.js -->
+<!-- EDITING GUIDE
+     content.js = words and links
+     style.css  = colors, sizes, spacing
+     photos.js  = photos
+     index.html = page structure (rarely needs edits) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Andrew Chen</title>
 <meta name="claude:search" content="A minimalist one-page personal website for Andrew Chen on a navy background. Visitors read an introduction, switch tabs for work experience, including internships, and scroll through a 2027 focus note, education, certificates and LinkedIn and Medium links. Sections fade in on scroll.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2322385f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23f2c879'%3EAC%3C/text%3E%3C/svg%3E">
-<style>
-/* EDIT: colors (bg = background, card = boxes, accent = gold) */
-:root{color-scheme:dark;--bg:#22385f;--card:#2c456f;--line:#44608d;--fg:#f4f7fc;--mut:#c6d2e8;--accent:#f2c879;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 Inter,system-ui,sans-serif}
-main{max-width:42rem;margin:auto;padding:5rem 1.25rem 4rem}
-h1,h2,h3{font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(2.2rem,8vw,3rem);margin:1.5rem 0 .75rem}
-h2{font-size:1.3rem;margin-bottom:1rem}
-h3{font-size:.9rem;font-weight:500;color:var(--accent);letter-spacing:0}
-section{margin-top:4.5rem}
-.photo{width:8rem;height:8rem;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2rem;font-weight:500;color:var(--mut)}
-small{display:block;color:var(--mut);font-size:.9rem}
-.tabs{display:grid;grid-template-columns:13rem 1fr;gap:1rem;align-items:start}
-[role=tablist]{display:grid;gap:.5rem}
-button{font:500 .95rem/1.4 Inter,system-ui,sans-serif;color:var(--mut);background:none;border:1px solid var(--line);border-radius:.6rem;padding:.7rem .9rem;text-align:left;cursor:pointer}
-button[aria-selected=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-.card,[role=tabpanel]{background:var(--card);border-radius:.8rem;padding:1.25rem}
-[role=tabpanel] p{margin:.6rem 0 0}
-.btn{display:inline-block;margin-top:4rem;padding:.7rem 1.4rem;border-radius:.6rem;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
-.btn.msg{margin-top:.5rem}
-.photo,button,.card,[role=tabpanel],.btn{transition:transform .2s}
-.photo:hover,button:hover,.btn:hover{transform:scale(1.04)}
-.card:hover,[role=tabpanel]:hover{transform:scale(1.015)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.js .fade{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
-.js .fade.in{opacity:1;transform:none}
-@media (max-width:34rem){.tabs{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.js .fade{opacity:1;transform:none}}
-html{scroll-behavior:smooth}
-section,header{scroll-margin-top:calc(4rem + env(safe-area-inset-top,0px))}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);display:flex;gap:.25rem;align-items:center;overflow-x:auto;padding:.6rem}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
-nav a{color:var(--mut);text-decoration:none;font-size:.9rem;white-space:nowrap;padding:.3rem .7rem;border-radius:.5rem;transition:transform .2s}
-nav a.name{color:var(--fg);font-weight:600;margin-right:auto}
-nav a:hover{transform:scale(1.08)}
-[role=tabpanel]{animation:tabin .5s ease}
-@keyframes tabin{from{opacity:0;transform:translateY(16px)}}
-@media (prefers-reduced-motion:reduce){[role=tabpanel]{animation:none}}
-.goals{margin:0;padding-left:1.2rem}.goals li{padding:.15rem 0}nav a.on{background:var(--card);color:var(--fg)}
-.wave{display:block;margin-bottom:1rem}.wave path{stroke-dasharray:200;animation:draw 1.6s ease both}
-@keyframes draw{from{stroke-dashoffset:200}}
-.tl{position:relative;padding-left:1.5rem}
-.tl::before,.fill{content:"";position:absolute;left:0;top:0;width:2px}
-.tl::before{bottom:0;background:var(--line)}.fill{height:0;background:var(--accent)}
-button.photo{border:0;padding:0;position:relative;font-size:2rem}
-.photo span{grid-area:1/1;transition:opacity .4s;font-size:2rem}.photo .alt{opacity:0;font-size:.9rem}
-.photo:hover span,.photo.swap span{opacity:0}.photo:hover .alt,.photo.swap .alt{opacity:1}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wave path{animation:none}}
-button.flash{display:inline-grid;place-items:center;vertical-align:middle;padding:.2rem .65rem;text-align:center;font-size:1.05rem;font-weight:600;color:var(--fg);background:var(--card);border-radius:.6rem;transition:transform .25s}
-button.flash:hover{transform:scale(1.04)}
-button.flash.turn,button.flash.turn:hover{transform:rotateX(90deg)}
-body{background:linear-gradient(180deg,#31497a,#22385f 45rem,#1d3154) var(--bg);min-height:100vh}
-nav{background:#263d68}body::before{background:#263d68}
-/* EDIT: photo carousel and photo size */
-.strip{display:flex;align-items:center;gap:.4rem;margin-top:1rem}
-.track{flex:1;display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:.5rem 0}
-.shot{flex:0 0 calc((100% - 1.2rem)/3);aspect-ratio:4/3;border-radius:.6rem;background:var(--card);display:grid;place-items:center;color:var(--mut);font-size:.85rem;scroll-snap-align:start;opacity:0;transition:opacity .9s,transform .2s}
-.in .shot{opacity:1}.shot:hover{transform:scale(1.05)}
-.strip button{flex:none;text-align:center;padding:.3rem .6rem;font-size:1.1rem}
-.goals{list-style:none;padding:0}.goals li{display:flex;gap:.7rem;align-items:center}
-.check{width:1.2rem;height:1.2rem;border:2px solid var(--accent);border-radius:.35rem;display:grid;place-items:center;font-size:.8rem;color:var(--accent)}
-.social{display:inline-grid;place-items:center;width:3.2rem;height:3.2rem;padding:0;font-size:1.5rem;margin-right:.6rem}
-@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1.5rem;margin:.4rem 0 1.2rem;padding-left:1.2rem}
-@media (max-width:34rem){.skills{grid-template-columns:1fr}}
-.photo{overflow:hidden;border-radius:50%}.photo img{width:8rem;height:8rem;object-fit:cover;display:block}
-.shot{flex:0 0 calc((100% - 1.2rem)/3);aspect-ratio:4/3;height:auto;min-width:0;object-fit:cover}
-.track{justify-content:safe center}
-@media (min-width:56rem){.strip{margin-left:-5rem;margin-right:-5rem}}
-@media (max-width:34rem){.shot{flex-basis:calc((100% - .6rem)/2)}}
-/* EDIT: profile photo size and greeting layout */
-.hero{display:flex;align-items:center;gap:1.75rem;margin-bottom:1.5rem}
-.hero h1{margin-top:0}.hero .wave{margin-bottom:0;max-width:100%}
-.hero .photo{flex:none}.hero .photo,.hero .photo img{width:11rem;height:11rem}
-@media (max-width:34rem){.hero{gap:1rem}.hero .photo,.hero .photo img{width:8.5rem;height:8.5rem}.hero h1{font-size:1.8rem}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="root"></div>
@@ -96,6 +22,7 @@ nav{background:#263d68}body::before{background:#263d68}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
 <script src="photos.js"></script>
+<script src="content.js"></script>
 <script>
 // Backup so the page still loads if photos.js is missing or has a typo
 window.PICS = window.PICS || {
@@ -107,23 +34,9 @@ window.PICS = window.PICS || {
 <script type="text/babel">
 const {useState,useEffect}=React;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// EDIT: links
-const LINKEDIN='https://www.linkedin.com/in/andrewc2025/';
-// EDIT: flashcards [emoji, word]
-const INTERESTS=[['💳','consumer finance'],['🌱','sustainability'],['🌾','agriculture']];
-// EDIT: top menu [section id, label]
+const C=window.CONTENT;
+// Top menu [section id, label]
 const NAV=[['home','Home'],['about','About'],['work','Work'],['education','Education'],['certs','Skills']];
-// EDIT: current and past roles (tabs)
-const WORK=[
- {tab:'Capital One',title:'Card Central Integration',date:'August 2026 to now',text:'I’m helping bring Discover customer accounts over to Capital One, one wave at a time. Lots of plans, partner meetings and keeping an eye on what could go sideways.'},
- {tab:'Capital One',title:'AI Program Management Office',date:'July 2025 to July 2026',text:'I helped make AI use cases easier to review and track, and built little tools so people could spend less time on busywork.'}];
-// EDIT: internships (shown as tabs after the roles above)
-const INTERNS=[
- {tab:'Bank of America',title:'Data Management Analyst (internship)',date:'Summer 2024'},
- {tab:'Ameren',title:'Business Analyst (internship)',date:'May 2023 to May 2024'}];
-
-// EDIT: 2027 goals. Change false to true to check one off
-const GOALS=[['Reading one book a month',false],['Running a marathon',false],['Photography and videography',false]];
 function Photos({label,imgs}){
  const track=React.useRef(null);
  const move=d=>{const t=track.current,end=t.scrollWidth-t.clientWidth,x=t.scrollLeft;
@@ -141,15 +54,15 @@ const Face=({p})=><img src={p.src} alt={p.alt} style={{objectPosition:p.position
 function Flashcard(){
  const [i,setI]=useState(0);const [turn,setTurn]=useState(false);
  useEffect(()=>{if(still)return;const t=setTimeout(()=>setTurn(true),2800);return ()=>clearTimeout(t)},[i]);
- useEffect(()=>{if(!turn)return;const t=setTimeout(()=>{setI(n=>(n+1)%INTERESTS.length);setTurn(false)},250);return ()=>clearTimeout(t)},[turn]);
- const next=()=>still?setI((i+1)%INTERESTS.length):setTurn(true);
- return <button type="button" title="Next card" className={turn?'flash turn':'flash'} onClick={next}>{INTERESTS[i][1]} {INTERESTS[i][0]}</button>;
+ useEffect(()=>{if(!turn)return;const t=setTimeout(()=>{setI(n=>(n+1)%C.interests.length);setTurn(false)},250);return ()=>clearTimeout(t)},[turn]);
+ const next=()=>still?setI((i+1)%C.interests.length):setTurn(true);
+ return <button type="button" title="Next card" className={turn?'flash turn':'flash'} onClick={next}>{C.interests[i][1]} {C.interests[i][0]}</button>;
 }
 function Tabs({label,items,showDate}){
  const [on,setOn]=useState(0);
  return <div className="tabs">
   <div role="tablist" aria-label={label}>{items.map((x,n)=><button key={n} role="tab" aria-selected={n===on} onClick={()=>setOn(n)}>{x.tab}{showDate&&<small style={{color:'inherit'}}>{x.date}</small>}</button>)}</div>
-  <div>{items.map((x,n)=><div key={n} role="tabpanel" hidden={n!==on}><h3>{x.title}</h3><small>{x.date}</small>{x.text&&<p>{x.text}</p>}</div>)}</div>
+  <div>{items.map((x,n)=><div key={n} role="tabpanel" hidden={n!==on}><h3>{x.title}</h3><small>{x.type}</small><small>{x.date}</small>{x.text&&<p>{x.text}</p>}</div>)}</div>
  </div>;
 }
 const Section=({id,title,children})=><section id={id} className="fade"><h2>{title}</h2>{children}</section>;
@@ -168,35 +81,37 @@ function App(){
   return ()=>{o.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)};
  },[]);
  return <>
- <nav aria-label="Sections"><a className="name" href="#home">Andrew Chen</a>{NAV.map(([id,t])=><a key={id} href={'#'+id}>{t}</a>)}</nav>
+ <nav aria-label="Sections"><a className="name" href="#home">{C.name}</a>{NAV.map(([id,t])=><a key={id} href={'#'+id}>{t}</a>)}</nav>
  <main>
-  {/* EDIT: Greeting and intro text */}
+  {/* Greeting */}
   <header id="home" className="fade">
    <div className="hero"><button type="button" className={swap?'photo swap':'photo'} aria-label="Swap photo" aria-pressed={swap} onClick={()=>setSwap(!swap)}><span><Face p={PICS.profile}/></span><span className="alt"><Face p={PICS.hover}/></span></button><div>
-   <h1 style={{marginBottom:'.25rem'}}>Hi, I’m Andrew.</h1>
-   <svg className="wave" width="160" height="14" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7q13-9 26 0t26 0 26 0 26 0 26 0 26 0" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round"/></svg></div></div>
-   <p>I’m a project manager who is interested in a career in <Flashcard/>.</p>
-   <p>Curious about my work, the groups I led in school or what I’m into? I’m always happy to chat.</p>
-   <a className="btn msg" href={LINKEDIN} target="_blank" rel="noopener">Message me on LinkedIn</a>
+    <h1>{C.greeting}</h1>
+    <svg className="wave" width="160" height="14" viewBox="0 0 160 14" aria-hidden="true"><path d="M2 7q13-9 26 0t26 0 26 0 26 0 26 0 26 0" fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round"/></svg></div></div>
+   <p>{C.intro} <Flashcard/>.</p>
+   <p>{C.chat}</p>
+   <a className="btn msg" href={C.linkedin} target="_blank" rel="noopener">Message me on LinkedIn</a>
   </header>
-  {/* EDIT: About Me */}
-  <Section id="about" title="About me"><div className="card"><p style={{marginTop:0}}>I’m from the Midwest, currently located in the DMV.</p><h3>What I’m focused on in 2027</h3><ul className="goals">{GOALS.map(([g,done])=><li key={g}><span className="check" role="img" aria-label={done?'Done':'Not done yet'}>{done?'✓':''}</span>{g}</li>)}</ul></div></Section>
-  {/* EDIT: Work experience */}
+  {/* About me */}
+  <Section id="about" title="About me"><div className="card"><p style={{marginTop:0}}>{C.about}</p><h3>{C.goalsTitle}</h3>
+   <ul className="goals">{C.goals.map((g,n)=><li key={n}><span className="check" role="img" aria-label={g.done?'Done':'Not done yet'}>{g.done?'✓':''}</span>{g.text}</li>)}</ul></div></Section>
+  {/* Work experience */}
   <div className="tl"><div className="fill" aria-hidden="true"></div>
-   <Section id="work" title="Work experience"><Tabs label="Work experience" items={[...WORK,...INTERNS]} showDate/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
+   <Section id="work" title="Work experience"><Tabs label="Work experience" items={C.work} showDate/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
   </div>
-  {/* EDIT: Education */}
-  <Section id="education" title="Education"><div className="card">University of Illinois Urbana-Champaign<small>BS in Information Sciences, Data Science and Data Analytics, May 2025</small></div><Photos label="education" imgs={PICS.education.length?PICS.education:undefined}/></Section>
-  {/* EDIT: Skills and certificates */}
-  <Section id="certs" title="Skills & Certificates"><div className="card"><h3>Skills</h3><ul className="skills">{['Risk Management','Jira','Automation','SQL','Snowflake','Tableau'].map(x=><li key={x}>{x}</li>)}</ul><h3>Certificates</h3><small>Coming soon</small></div></Section>
-  {/* EDIT: Bottom icons and "Last updated" year */}
-  <Social href={LINKEDIN} name="LinkedIn" icon="linkedin-in"/><Social href="https://medium.com/@andrewc427" name="Medium" icon="medium"/>
- <p style={{color:'var(--mut)',fontSize:'.85rem',marginTop:'2rem'}}>Last updated 2026</p>
+  {/* Education */}
+  <Section id="education" title="Education"><div className="card"><h3>{C.school}</h3><div>{C.degree}</div><div>{C.concentration}</div><small>{C.schoolDates}</small></div><Photos label="education" imgs={PICS.education.length?PICS.education:undefined}/></Section>
+  {/* Skills and certificates */}
+  <Section id="certs" title="Skills & Certificates"><div className="card"><h3>Skills</h3><ul className="skills">{C.skills.map((x,n)=><li key={n}>{x}</li>)}</ul>
+   <h3>Certificates</h3>{C.certificates.length?C.certificates.map((x,n)=><div key={n}>{x}</div>):<small>Coming soon</small>}</div></Section>
+  {/* Bottom links */}
+  <Social href={C.linkedin} name="LinkedIn" icon="linkedin-in"/><Social href={C.medium} name="Medium" icon="medium"/>
+  <p style={{color:'var(--mut)',fontSize:'.85rem',marginTop:'2rem'}}>Last updated {C.lastUpdated}</p>
  </main></>;
 }
-document.documentElement.classList.add('js');
-ReactDOM.flushSync(()=>ReactDOM.createRoot(document.getElementById('root')).render(<App/>));
+const root=document.getElementById('root');
+if(C){document.documentElement.classList.add('js');ReactDOM.flushSync(()=>ReactDOM.createRoot(root).render(<App/>));}
+else root.textContent='content.js did not load. Check it for a missing quote or comma.';
 </script>
 </body>
 </html>
-
