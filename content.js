@@ -8,6 +8,7 @@ window.CONTENT = {
     ["💳", "consumer finance"],
     ["🌱", "sustainability"],
     ["🌾", "agriculture"],
+    ["📱", "fintech"],
   ],
   chat: "If you’re curious about my work, professional involvements, or past extracurriculars, I am always happy to chat.",
 
