@@ -24,18 +24,12 @@ window.CONTENT = {
     { tab: "Capital One", sub: "Full-Time", roles: [
       { title: "Card Central Integration", date: "Aug. 2026 to Present",
         bullets: [
-          "Facilitating the migration of millions of Legacy Discover customer accounts to Capital One, following the acquisition of Discover Financial",
-          "Helping keep this multi-wave effort on track",
+          "Planning and overseeing the ongoing migration of millions of Legacy Discover customer accounts to Capital One, following the acquisition of Discover Financial",
         ],
         linkText: "acquisition of Discover Financial",
         linkUrl: "https://www.capitalone.com/about/newsroom/capital-one-completes-acquisition-of-discover/" },
       { title: "AI Program Management Office", date: "July 2025 to July 2026",
-        bullets: ["Managed the AI Use Case lifecycle that reviews and tracks AI projects from build to production within the enterprise"] },
-    ] },
-    { tab: "Bank of America · Ameren", sub: "Internships", roles: [
-      // to add bullets: bullets: ["What you did"],
-      { title: "Bank of America", type: "Data Management Analyst", date: "June 2024 to Aug. 2024" },
-      { title: "Ameren", type: "Business Analyst", date: "May 2023 to May 2024" },
+        bullets: ["Managed the enterprise AI Use Case lifecycle, the governance process that reviews and tracks AI projects from build to production to mitigate risk"] },
     ] },
   ],
 
