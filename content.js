@@ -45,7 +45,7 @@ window.CONTENT = {
   concentration: "Major Concentration in Data Analytics",
   schoolDates: "Aug. 2021 - May 2025",
 
-  skills: ["Risk Management", "Jira", "Process Automation", "SQL", "Snowflake", "Tableau"],
+  skills: ["Stakeholder Management", "Jira", "Process Automation", "SQL", "Snowflake", "Tableau"],
   certificates: [], // example: ["Certificate name, issuer, 2027"]
 
   linkedin: "https://www.linkedin.com/in/andrewc2025/",
