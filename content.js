@@ -30,6 +30,12 @@ window.CONTENT = {
         linkUrl: "https://www.capitalone.com/about/newsroom/capital-one-completes-acquisition-of-discover/" },
       { title: "AI Program Management Office", date: "July 2025 to July 2026",
         bullets: ["Managed the enterprise AI Use Case lifecycle, the governance process that reviews and tracks AI projects from build to production to mitigate risk"] },
+    { tab: "Bank of America · Ameren", sub: "Internships", roles: [
+      // to add bullets: bullets: ["What you did"],
+      { title: "Bank of America", type: "Data Management Analyst", date: "June 2024 to Aug. 2024",
+        bullets: ["Created Tableau dashboards that tracked IT tickets to internal support groups, supporting operational excellence within Employee Experience Technology"] },
+      { title: "Ameren", type: "Business Analyst", date: "May 2023 to May 2024",
+        bullets: ["Supported the team’s transition into Agile and researched and implemented opportunities for data visualization and automation"] },
     ] },
   ],
 
