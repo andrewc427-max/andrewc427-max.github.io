@@ -1,4 +1,5 @@
 // Built from app.jsx. Make code changes there, then rebuild.
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 const {
   useState,
   useEffect
@@ -80,17 +81,27 @@ const Social = ({
   href,
   name,
   icon
-}) => /*#__PURE__*/React.createElement("a", {
-  className: "btn social",
-  href: href,
-  target: "_blank",
-  rel: "noopener",
-  "aria-label": name,
-  title: name,
-  dangerouslySetInnerHTML: {
-    __html: `<i class="fa-brands fa-${icon}" aria-hidden="true"></i>`
-  }
-});
+}) => {
+  const props = {
+    className: 'btn social',
+    href,
+    target: '_blank',
+    rel: 'noopener',
+    'aria-label': name,
+    title: name
+  };
+  // Medium uses its own icon picture; the others come from Font Awesome
+  return icon === 'medium' ? /*#__PURE__*/React.createElement("a", props, /*#__PURE__*/React.createElement("img", {
+    src: (PICS.medium || {
+      src: 'photos/medium.png'
+    }).src,
+    alt: ""
+  })) : /*#__PURE__*/React.createElement("a", _extends({}, props, {
+    dangerouslySetInnerHTML: {
+      __html: `<i class="fa-brands fa-${icon}" aria-hidden="true"></i>`
+    }
+  }));
+};
 const Face = ({
   p
 }) => /*#__PURE__*/React.createElement("img", {
@@ -139,8 +150,7 @@ function linked(text, phrase, url) {
 }
 function Tabs({
   label,
-  items,
-  showDate
+  items
 }) {
   const [on, setOn] = useState(0);
   return /*#__PURE__*/React.createElement("div", {
@@ -153,15 +163,35 @@ function Tabs({
     role: "tab",
     "aria-selected": n === on,
     onClick: () => setOn(n)
-  }, x.tab, showDate && /*#__PURE__*/React.createElement("small", {
+  }, x.tab, x.sub && /*#__PURE__*/React.createElement("small", {
     style: {
       color: 'inherit'
     }
-  }, x.date)))), /*#__PURE__*/React.createElement("div", null, items.map((x, n) => /*#__PURE__*/React.createElement("div", {
+  }, x.sub)))), /*#__PURE__*/React.createElement("div", null, items.map((x, n) => /*#__PURE__*/React.createElement("div", {
     key: n,
     role: "tabpanel",
     hidden: n !== on
-  }, /*#__PURE__*/React.createElement("h3", null, x.title), /*#__PURE__*/React.createElement("small", null, x.type), /*#__PURE__*/React.createElement("small", null, x.date), x.text && /*#__PURE__*/React.createElement("p", null, linked(x.text, x.linkText, x.linkUrl))))));
+  }, x.roles.map((r, m) => /*#__PURE__*/React.createElement("div", {
+    className: "role",
+    key: m
+  }, /*#__PURE__*/React.createElement("h3", null, r.title), /*#__PURE__*/React.createElement("small", null, r.type), /*#__PURE__*/React.createElement("small", null, r.date), r.bullets && /*#__PURE__*/React.createElement("ul", {
+    className: "points"
+  }, r.bullets.map((b, k) => /*#__PURE__*/React.createElement("li", {
+    key: k
+  }, linked(b, r.linkText, r.linkUrl))))))))));
+}
+// the About me paragraph: company names become bold links
+function about() {
+  const links = new Map(C.aboutLinks || []);
+  if (!links.size) return C.about;
+  const find = new RegExp('(' + [...links.keys()].map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')');
+  return C.about.split(find).map((t, i) => i % 2 === 0 ? t : /*#__PURE__*/React.createElement("a", {
+    key: i,
+    className: "brand",
+    href: links.get(t),
+    target: "_blank",
+    rel: "noopener"
+  }, t));
 }
 const Section = ({
   id,
@@ -212,12 +242,8 @@ function App() {
       threshold: .1
     });
     document.querySelectorAll('.fade').forEach(e => o.observe(e));
-    const links = [...document.querySelectorAll('nav a:not(.name)')],
-      tl = document.querySelector('.tl'),
-      fill = document.querySelector('.fill');
+    const links = [...document.querySelectorAll('nav a[href^="#"]:not(.name)')];
     const onScroll = () => {
-      const r = tl.getBoundingClientRect();
-      fill.style.height = Math.max(0, Math.min(r.height, innerHeight * .6 - r.top)) + 'px';
       let cur = links[0];
       links.forEach(a => {
         if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .35) cur = a;
@@ -244,7 +270,17 @@ function App() {
   }, C.name), NAV.map(([id, t]) => /*#__PURE__*/React.createElement("a", {
     key: id,
     href: '#' + id
-  }, t))), /*#__PURE__*/React.createElement("main", null, /*#__PURE__*/React.createElement("header", {
+  }, t)), /*#__PURE__*/React.createElement("span", {
+    className: "icons"
+  }, /*#__PURE__*/React.createElement(Social, {
+    href: C.linkedin,
+    name: "LinkedIn",
+    icon: "linkedin-in"
+  }), /*#__PURE__*/React.createElement(Social, {
+    href: C.medium,
+    name: "Medium",
+    icon: "medium"
+  }))), /*#__PURE__*/React.createElement("main", null, /*#__PURE__*/React.createElement("header", {
     id: "home",
     className: "fade"
   }, /*#__PURE__*/React.createElement("div", {
@@ -283,7 +319,7 @@ function App() {
     }
   }))), /*#__PURE__*/React.createElement(Section, {
     id: "about",
-    title: "About me"
+    title: "About Me"
   }, /*#__PURE__*/React.createElement("div", {
     className: "about"
   }, /*#__PURE__*/React.createElement("div", {
@@ -292,29 +328,23 @@ function App() {
     style: {
       margin: 0
     }
-  }, linked(C.about, C.aboutLinkText, C.aboutLinkUrl))), /*#__PURE__*/React.createElement("img", {
+  }, about())), /*#__PURE__*/React.createElement("img", {
     className: "about-photo",
     src: PICS.hover.src,
     alt: PICS.hover.alt,
     style: {
       objectPosition: PICS.hover.position
     }
-  }))), /*#__PURE__*/React.createElement("div", {
-    className: "tl"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "fill",
-    "aria-hidden": "true"
-  }), /*#__PURE__*/React.createElement(Section, {
+  }))), /*#__PURE__*/React.createElement(Section, {
     id: "work",
-    title: "Work experience"
+    title: "Experience"
   }, /*#__PURE__*/React.createElement(Tabs, {
-    label: "Work experience",
-    items: C.work,
-    showDate: true
+    label: "Experience",
+    items: C.work
   }), /*#__PURE__*/React.createElement(Photos, {
     label: "work",
     imgs: PICS.work.length ? PICS.work : undefined
-  }))), /*#__PURE__*/React.createElement(Section, {
+  })), /*#__PURE__*/React.createElement(Section, {
     id: "education",
     title: "Education"
   }, /*#__PURE__*/React.createElement("div", {

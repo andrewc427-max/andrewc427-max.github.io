@@ -20,7 +20,13 @@ function Photos({label,imgs}){
   </dialog>
  </div>;
 }
-const Social=({href,name,icon})=><a className="btn social" href={href} target="_blank" rel="noopener" aria-label={name} title={name} dangerouslySetInnerHTML={{__html:`<i class="fa-brands fa-${icon}" aria-hidden="true"></i>`}}/>;
+const Social=({href,name,icon})=>{
+ const props={className:'btn social',href,target:'_blank',rel:'noopener','aria-label':name,title:name};
+ // Medium uses its own icon picture; the others come from Font Awesome
+ return icon==='medium'
+  ?<a {...props}><img src={(PICS.medium||{src:'photos/medium.png'}).src} alt=""/></a>
+  :<a {...props} dangerouslySetInnerHTML={{__html:`<i class="fa-brands fa-${icon}" aria-hidden="true"></i>`}}/>;
+};
 
 const Face=({p})=><img src={p.src} alt={p.alt} style={{objectPosition:p.position,transform:`scale(${p.zoom||1})`,transformOrigin:p.position}}/>;
 function Flashcard(){
@@ -36,12 +42,19 @@ function linked(text,phrase,url){
  if(i<0)return text;
  return <>{text.slice(0,i)}<a className="brand" href={url} target="_blank" rel="noopener">{phrase}</a>{text.slice(i+phrase.length)}</>;
 }
-function Tabs({label,items,showDate}){
+function Tabs({label,items}){
  const [on,setOn]=useState(0);
  return <div className="tabs">
-  <div role="tablist" aria-label={label}>{items.map((x,n)=><button key={n} role="tab" aria-selected={n===on} onClick={()=>setOn(n)}>{x.tab}{showDate&&<small style={{color:'inherit'}}>{x.date}</small>}</button>)}</div>
-  <div>{items.map((x,n)=><div key={n} role="tabpanel" hidden={n!==on}><h3>{x.title}</h3><small>{x.type}</small><small>{x.date}</small>{x.text&&<p>{linked(x.text,x.linkText,x.linkUrl)}</p>}</div>)}</div>
+  <div role="tablist" aria-label={label}>{items.map((x,n)=><button key={n} role="tab" aria-selected={n===on} onClick={()=>setOn(n)}>{x.tab}{x.sub&&<small style={{color:'inherit'}}>{x.sub}</small>}</button>)}</div>
+  <div>{items.map((x,n)=><div key={n} role="tabpanel" hidden={n!==on}>{x.roles.map((r,m)=><div className="role" key={m}><h3>{r.title}</h3><small>{r.type}</small><small>{r.date}</small>{r.bullets&&<ul className="points">{r.bullets.map((b,k)=><li key={k}>{linked(b,r.linkText,r.linkUrl)}</li>)}</ul>}</div>)}</div>)}</div>
  </div>;
+}
+// the About me paragraph: company names become bold links
+function about(){
+ const links=new Map(C.aboutLinks||[]);
+ if(!links.size)return C.about;
+ const find=new RegExp('('+[...links.keys()].map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')');
+ return C.about.split(find).map((t,i)=>i%2===0?t:<a key={i} className="brand" href={links.get(t)} target="_blank" rel="noopener">{t}</a>);
 }
 const Section=({id,title,children})=><section id={id} className="fade"><h2>{title}</h2>{children}</section>;
 
@@ -59,16 +72,16 @@ function App(){
  useEffect(()=>{
   const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.1});
   document.querySelectorAll('.fade').forEach(e=>o.observe(e));
-  const links=[...document.querySelectorAll('nav a:not(.name)')],tl=document.querySelector('.tl'),fill=document.querySelector('.fill');
-  const onScroll=()=>{const r=tl.getBoundingClientRect();fill.style.height=Math.max(0,Math.min(r.height,innerHeight*.6-r.top))+'px';
-   let cur=links[0];links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)cur=a});
+  const links=[...document.querySelectorAll('nav a[href^="#"]:not(.name)')];
+  const onScroll=()=>{   let cur=links[0];links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.35)cur=a});
    if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)cur=links[links.length-1];
    links.forEach(a=>a.classList.toggle('on',a===cur))};
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
   return ()=>{o.disconnect();removeEventListener('scroll',onScroll);removeEventListener('resize',onScroll)};
  },[]);
  return <>
- <nav aria-label="Sections"><a className="name" href="#home">{C.name}</a>{NAV.map(([id,t])=><a key={id} href={'#'+id}>{t}</a>)}</nav>
+ <nav aria-label="Sections"><a className="name" href="#home">{C.name}</a>{NAV.map(([id,t])=><a key={id} href={'#'+id}>{t}</a>)}
+  <span className="icons"><Social href={C.linkedin} name="LinkedIn" icon="linkedin-in"/><Social href={C.medium} name="Medium" icon="medium"/></span></nav>
  <main>
   {/* Greeting */}
   <header id="home" className="fade">
@@ -79,16 +92,14 @@ function App(){
    <p>{C.chat}</p>
    <a className="btn msg" href={C.linkedin} target="_blank" rel="noopener" aria-label="Message me on LinkedIn">Message me on <span className="li-logo" aria-hidden="true" dangerouslySetInnerHTML={{__html:'<i class="fa-brands fa-linkedin"></i>'}}/></a>
   </header>
-  {/* About Me */}
-  <Section id="about" title="About Me"><div className="about"><div className="card"><p style={{margin:0}}>{linked(C.about,C.aboutLinkText,C.aboutLinkUrl)}</p></div>
+  {/* About me */}
+  <Section id="about" title="About Me"><div className="about"><div className="card"><p style={{margin:0}}>{about()}</p></div>
    <img className="about-photo" src={PICS.hover.src} alt={PICS.hover.alt} style={{objectPosition:PICS.hover.position}}/></div></Section>
-  {/* Experience */}
-  <div className="tl"><div className="fill" aria-hidden="true"></div>
-   <Section id="work" title="Experience"><Tabs label="Experience" items={C.work} showDate/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
-  </div>
+  {/* Work experience */}
+  <Section id="work" title="Experience"><Tabs label="Experience" items={C.work}/><Photos label="work" imgs={PICS.work.length?PICS.work:undefined}/></Section>
   {/* Education */}
   <Section id="education" title="Education"><div className="school"><div className="campus"><img src={CAMPUS.src} alt={CAMPUS.alt} style={{objectPosition:CAMPUS.position}}/></div><div className="card"><h3>{C.school}</h3><div>{C.degree}</div><div>{C.concentration}</div><small>{C.schoolDates}</small></div></div><Photos label="education" imgs={PICS.education.length?PICS.education:undefined}/></Section>
-  {/* Skills and Certificates */}
+  {/* Skills and certificates */}
   <Section id="certs" title="Skills & Certificates"><div className="card"><h3>Skills</h3><ul className="skills">{C.skills.map((x,n)=><li key={n}>{x}</li>)}</ul>
    <h3>Certificates</h3>{C.certificates.length?C.certificates.map((x,n)=><div key={n}>{x}</div>):<small>Coming soon</small>}</div></Section>
   {/* Bottom links */}
